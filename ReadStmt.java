@@ -29,6 +29,6 @@ public String show() {
 @Override
 public String tree(int depth)
 {
-	return indent(depth)+"let"+variable;
+	return indent(depth)+"read "+variable + "\n";
 }
 }

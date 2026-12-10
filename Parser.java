@@ -1,6 +1,7 @@
 //Aydan Unrath, Sam Bacon, Spencer Brandon, Lucas Raab
 
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  * Parser: turns Tiny text into a tree. Lab 13 writes the part that parses
@@ -8,8 +9,10 @@ import java.util.List;
  * Add the name of every member of your team here.
  */
 public class Parser {
-   private Tokenizer tokens;       // the tokens of the line being parsed
-   private int lineNumber = 0;     // for error messages; parse( ) will set it
+   	private String[] lines;
+	private int currentLine = 0;
+	private Tokenizer tokens;       // the tokens of the line being parsed
+   	private int lineNumber = 0;     // for error messages; parse( ) will set it
 
    /** Parses one expression, given as text such as "2 + ( 3 * 4 )". */
    public static Expr parseExpression( String text ) {
@@ -25,8 +28,148 @@ public class Parser {
 
    /** Parses a whole Tiny program. Milestone 1 of the Final Project. */
    public static Program parse( String source ) {
-      throw new UnsupportedOperationException( "Parser.parse is not written yet" );
+
+    	Parser parser = new Parser();
+
+	String[] lines = source.split("\\R");
+
+	// takes the split lines and removes the comments (#) 
+        StringBuilder filtered = new StringBuilder();
+
+    	for (String line : lines) {
+        	line = line.trim();
+
+        	if (line.isEmpty() || line.startsWith("#")) {
+            		continue;
+        	}
+
+        	filtered.append(line).append("\n");
+    	}
+
+	// assigns the filtered lines and passes them to the body parser
+    parser.lines = filtered.toString().split("\\R");
+    parser.currentLine = 0;
+
+    List<Stmt> statements = parser.body(false);
+
+    return new Program(statements);
    }
+
+   private List<Stmt> body(boolean nested) {
+    	List<Stmt> statements = new ArrayList<>();
+
+    	while (currentLine < lines.length) {
+
+        lineNumber = currentLine + 1;
+        tokens = new Tokenizer(lines[currentLine]);
+        currentLine++;
+
+        // Skip blank lines
+        if (!tokens.hasNext()) {
+            continue;
+        }
+
+
+        String firstToken = tokens.next();
+
+        switch (firstToken) {
+            case "let":
+		// checks if a name exists
+		if( !tokens.hasNext() ) {
+			throw new SyntaxError( lineNumber, "expected a variable name" );
+		}
+
+		// reads variable name
+		String variableLet = tokens.next( );
+
+		// check if the name is legal
+		if( !isName( variableLet ) ) {
+			throw new SyntaxError( lineNumber, "expected a valid variable name" );
+		}
+		
+		// ensures an = sign and value
+		if( !tokens.hasNext( ) || !tokens.next().equals( "=" ) ) {
+			throw new SyntaxError( lineNumber, "expected '='" );
+		}
+
+		// gathers the assigned value
+		Expr letValue = expression( );
+
+		// uses the let statment
+                statements.add( new LetStmt( variableLet, letValue ) );
+                break;
+
+            case "read":
+		// checks if a name exists
+		if( !tokens.hasNext() ) {
+			throw new SyntaxError( lineNumber, "expected a variable name" );
+		}
+
+		// reads variable
+		String variableRead = tokens.next( );
+
+		// check if the name is legal
+		if( !isName( variableRead ) ) {
+			throw new SyntaxError( lineNumber, "expected a valid variable name" );
+		}
+
+		// uses the read statment
+                statements.add( new ReadStmt( variableRead ) );
+               break;
+
+            case "write":
+		Expr expressionWrite = expression( );
+
+                statements.add( new WriteStmt( expressionWrite ) );
+                break;
+
+            case "if":
+		// parses condition of if statment
+                Expr conditionIf = expression( );
+
+		// checks that the statment has a close
+		if ( !tokens.hasNext() || !tokens.next().equals( "then" ) ) {
+			throw new SyntaxError( lineNumber, "expected 'then'" );
+		}	
+		
+		// recursivly parses the body of the statement
+		List<Stmt> ifBody = body( true );
+
+		// uses gathered parts to construct the if statment
+		statements.add( new IfStmt( conditionIf, ifBody ) );
+                break;
+
+            case "while":
+		// same as if
+        	Expr conditionWhile = expression( );
+
+			if ( !tokens.hasNext() || !tokens.next().equals( "do" ) ) {
+    				throw new SyntaxError( lineNumber, "expected 'do'" );
+			}		
+
+		List<Stmt> whileBody = body( true );
+
+		statements.add( new WhileStmt( conditionWhile, whileBody ) );	
+                break;
+
+            case "end":
+                if (nested) {
+                    return statements;
+                }
+                throw new SyntaxError(lineNumber, "unexpected 'end'");
+
+            default:
+                throw new SyntaxError(lineNumber,
+                    "unknown statement '" + firstToken + "'");
+        }
+    }
+
+    if (nested) {
+        throw new SyntaxError(lineNumber, "expected 'end'");
+    }
+
+    return statements;
+}
 
    // ---- Steps 4 and 6: operand ::= NUMBER | IDENT | "(" expression ")" ---
 

@@ -25,7 +25,7 @@ public class WhileStmt extends Stmt {
 	@Override
    	public String tree( int depth ){
 		String result = indent( depth ) + "while\n";
-		result += condition.tree( depth + 1 );
+		result += condition.tree( depth + 1 ) + "  do\n";
 
 		for( Stmt stmt : body ) {
 			result += stmt.tree( depth + 1 );
