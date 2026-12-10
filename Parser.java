@@ -152,6 +152,21 @@ public class Parser {
 		statements.add( new WhileStmt( conditionWhile, whileBody ) );	
                 break;
 
+            // ---- Part C: the drawing commands ----
+            case "size":
+            case "fill":
+            case "stroke":
+            case "line":
+            case "circle":
+            case "rectangle":
+            case "polygon":
+                statements.add( parseDraw( firstToken ) );
+                break;
+
+            case "text":
+                statements.add( parseText( ) );
+                break;
+
             case "end":
                 if (nested) {
                     return statements;
@@ -170,6 +185,82 @@ public class Parser {
 
     return statements;
 }
+
+   // ---- Part C: the drawing commands -------------------------------------
+
+   /**
+    * Parses one of the seven word-plus-arguments commands. Called after the
+    * command word has been taken. Every argument is one operand. size takes
+    * 2 arguments, circle 3, and fill, stroke, line, and rectangle 4. A
+    * polygon takes three or more whole points, two operands each.
+    */
+   private Stmt parseDraw( String word ) {
+      List<Expr> arguments = new ArrayList<>( );
+
+      if ( word.equals( "polygon" ) ) {
+         // every operand left on the line, then count them
+         while ( tokens.hasNext( ) ) {
+            arguments.add( operand( ) );
+         }
+         if ( arguments.size( ) < 6 ) {
+            throw new SyntaxError( lineNumber, "expected three or more points for 'polygon'" );
+         }
+         if ( arguments.size( ) % 2 != 0 ) {
+            throw new SyntaxError( lineNumber, "expected a y for the last point of 'polygon'" );
+         }
+         return new DrawStmt( word, arguments );
+      }
+
+      int count;
+      if ( word.equals( "size" ) ) {
+         count = 2;
+      } else if ( word.equals( "circle" ) ) {
+         count = 3;
+      } else {
+         count = 4;      // fill, stroke, line, rectangle
+      }
+
+      for ( int i = 0; i < count; i++ ) {
+         if ( !tokens.hasNext( ) ) {
+            throw new SyntaxError( lineNumber, "expected " + count + " arguments for '" + word + "'" );
+         }
+         arguments.add( operand( ) );
+      }
+
+      // end-of-line check: nothing may follow the last argument
+      if ( tokens.hasNext( ) ) {
+         throw new SyntaxError( lineNumber,
+               "expected " + count + " arguments for '" + word + "', found '" + tokens.peek( ) + "'" );
+      }
+      return new DrawStmt( word, arguments );
+   }
+
+   /**
+    * Parses a text command. Called after the word text has been taken.
+    * Two operands, then one or more words. Every remaining token is a
+    * word, whatever it looks like, and the words are joined by one space.
+    * The words run to the end of the line, so no token can be left over.
+    */
+   private Stmt parseText( ) {
+      if ( !tokens.hasNext( ) ) {
+         throw new SyntaxError( lineNumber, "expected x and y for 'text'" );
+      }
+      Expr x = operand( );
+
+      if ( !tokens.hasNext( ) ) {
+         throw new SyntaxError( lineNumber, "expected y for 'text'" );
+      }
+      Expr y = operand( );
+
+      if ( !tokens.hasNext( ) ) {
+         throw new SyntaxError( lineNumber, "expected at least one word for 'text'" );
+      }
+      StringBuilder words = new StringBuilder( tokens.next( ) );
+      while ( tokens.hasNext( ) ) {
+         words.append( " " ).append( tokens.next( ) );
+      }
+      return new TextStmt( x, y, words.toString( ) );
+   }
 
    // ---- Steps 4 and 6: operand ::= NUMBER | IDENT | "(" expression ")" ---
 
