@@ -94,6 +94,7 @@ public class Parser {
 
 		// gathers the assigned value
 		Expr letValue = expression( );
+		checkEndOfLine( );
 
 		// uses the let statment
                 statements.add( new LetStmt( variableLet, letValue ) );
@@ -114,11 +115,13 @@ public class Parser {
 		}
 
 		// uses the read statment
+                checkEndOfLine( );
                 statements.add( new ReadStmt( variableRead ) );
                break;
 
             case "write":
 		Expr expressionWrite = expression( );
+		checkEndOfLine( );
 
                 statements.add( new WriteStmt( expressionWrite ) );
                 break;
@@ -288,6 +291,12 @@ public class Parser {
       }
       throw new SyntaxError( lineNumber,
             "'" + token + "' is not a number, a name, or '('" );
+   }
+
+   private void checkEndOfLine( ) {
+      if ( tokens.hasNext( ) ) {
+         throw new SyntaxError( lineNumber, "unexpected '" + tokens.peek( ) + "'" );
+      }
    }
 
    // ---- Step 5: expression ::= operand ( operator operand )* -------------

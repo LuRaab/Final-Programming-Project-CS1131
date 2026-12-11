@@ -13,7 +13,7 @@ public String getVariable()
 	
 }
 @Override
-public string def()
+public String def()
 {
 return variable;
 }
