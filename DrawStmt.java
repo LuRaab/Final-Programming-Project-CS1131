@@ -82,35 +82,52 @@ public class DrawStmt extends Stmt {
 
    @Override
    public void run(Machine machine){
-	int[] RGBAS = machine.getStroke();
-	int[] RGBAF = machine.getFill();
-	machine.bitmap().gc().setStroke(javafx.scene.paint.Color.rgb(RGBAS[0],RGBAS[1],RGBAS[2],RGBAS[3]));
-	machine.bitmap().gc().setFill(javafx.scene.paint.Color.rgb(RGBAF[0],RGBAF[1],RGBAF[2],RGBAF[3]));
-   	switch(word){
-
+	
+	switch(word){
 	case "size" -> 	{
 			machine.bitmap().open(getIntArg(0,machine),getIntArg(1,machine));
 	}
 	case "fill" ->  {
+			
 			machine.setFill(getIntArg(0,machine),getIntArg(1,machine),getIntArg(2,machine),getIntArg(3,machine));
 			}
 	case "stroke" ->{
 			machine.setStroke(getIntArg(0,machine),getIntArg(1,machine),getIntArg(2,machine),getIntArg(3,machine));
 			}
 	case "line" -> 	{
+			int[] RGBAS = machine.getStroke();
+			int[] RGBAF = machine.getFill();
+			machine.bitmap().gc().setStroke(javafx.scene.paint.Color.rgb(RGBAS[0],RGBAS[1],RGBAS[2],RGBAS[3] / 100 ));
+			machine.bitmap().gc().setFill(javafx.scene.paint.Color.rgb(RGBAF[0],RGBAF[1],RGBAF[2],RGBAF[3] / 100 ));
 			machine.bitmap().gc().strokeLine(getDoubleArg(0,machine),getDoubleArg(1,machine),
 					getDoubleArg(2,machine),getDoubleArg(3,machine));
 			}
 	case "circle" ->{
+			int[] RGBAS = machine.getStroke();
+			int[] RGBAF = machine.getFill();
+			machine.bitmap().gc().setStroke(javafx.scene.paint.Color.rgb(RGBAS[0],RGBAS[1],RGBAS[2],RGBAS[3] / 100 ));
+			machine.bitmap().gc().setFill(javafx.scene.paint.Color.rgb(RGBAF[0],RGBAF[1],RGBAF[2],RGBAF[3] / 100 ));
+
 			machine.bitmap().gc().strokeOval(getDoubleArg(0,machine)-getDoubleArg(2,machine),
 					 getDoubleArg(1,machine)-getDoubleArg(2,machine),
 					 getDoubleArg(2,machine)*2,getDoubleArg(2,machine)*2);
 			}
 	case "rectangle" ->{
+			int[] RGBAS = machine.getStroke();
+			int[] RGBAF = machine.getFill();
+			machine.bitmap().gc().setStroke(javafx.scene.paint.Color.rgb(RGBAS[0],RGBAS[1],RGBAS[2],RGBAS[3] / 100 ));
+			machine.bitmap().gc().setFill(javafx.scene.paint.Color.rgb(RGBAF[0],RGBAF[1],RGBAF[2],RGBAF[3] / 100 ));
+
 			machine.bitmap().gc().fillRect(getDoubleArg(0,machine),
 					getDoubleArg(1,machine),getDoubleArg(2,machine),getDoubleArg(3,machine));
 			}
-	case "polygon" -> {double[] x = new double[arguments.size() / 2];
+	case "polygon" -> {
+			   int[] RGBAS = machine.getStroke();
+			   int[] RGBAF = machine.getFill();
+			   machine.bitmap().gc().setStroke(javafx.scene.paint.Color.rgb(RGBAS[0],RGBAS[1],RGBAS[2],RGBAS[3] / 100 ));
+		       	   machine.bitmap().gc().setFill(javafx.scene.paint.Color.rgb(RGBAF[0],RGBAF[1],RGBAF[2],RGBAF[3] / 100 ));
+
+			   double[] x = new double[arguments.size() / 2];
 			   double[] y = new double[arguments.size() / 2];
 			   int n = x.length;
 			for(int i = 0,j = 0; i < arguments.size() - 1; i+=2, j++ ){
