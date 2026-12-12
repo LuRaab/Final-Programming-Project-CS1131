@@ -18,7 +18,7 @@ public class WhileStmt extends Stmt {
 	/** The statement as Tiny text on one line, without its body: "while r > 0". */
 	@Override
    	public String show( ){
-		return "while " + condition.show( ) + " do";
+		return "while " + condition.show( );
 	}
 
    	/** The subtree as indented text, one node per line, two spaces per level. */
@@ -43,7 +43,7 @@ public class WhileStmt extends Stmt {
 	
 	@Override
 	public String prettyPrint( int depth ) {
-		String result = indent( depth ) + show( ) + "\n";
+		String result = indent( depth ) + "while " + condition.show( ) + " do\n";
 
 		for( Stmt stmt : body ) { 
 			result += stmt.prettyPrint( depth + 1 );
@@ -53,6 +53,14 @@ public class WhileStmt extends Stmt {
 
 		return result;
 	}
-
 	
+	@Override
+	public void number(List<Stmt> order, Stmt enclosing) {
+    		super.number(order, enclosing);
+
+    		for (Stmt stmt : body) {
+        		stmt.number(order, this);
+    		}
+	}
+
 }

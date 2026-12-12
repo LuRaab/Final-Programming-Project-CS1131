@@ -214,3 +214,5 @@ public class ParserTest {
       assertTrue( e.getMessage( ).startsWith( "line 3: syntax error" ), e.getMessage( ) );
    }
 }
+
+

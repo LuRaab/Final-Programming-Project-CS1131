@@ -28,26 +28,10 @@ public class Parser {
 
    /** Parses a whole Tiny program. Milestone 1 of the Final Project. */
    public static Program parse( String source ) {
-
-    	Parser parser = new Parser();
-
-	String[] lines = source.split("\\R");
-
-	// takes the split lines and removes the comments (#) 
-        StringBuilder filtered = new StringBuilder();
-
-    	for (String line : lines) {
-        	line = line.trim();
-
-        	if (line.isEmpty() || line.startsWith("#")) {
-            		continue;
-        	}
-
-        	filtered.append(line).append("\n");
-    	}
+    Parser parser = new Parser( );
 
 	// assigns the filtered lines and passes them to the body parser
-    parser.lines = filtered.toString().split("\\R");
+    parser.lines = source.split("\\R");
     parser.currentLine = 0;
 
     List<Stmt> statements = parser.body(false);
@@ -61,14 +45,15 @@ public class Parser {
     	while (currentLine < lines.length) {
 
         lineNumber = currentLine + 1;
+	String currentText = lines[ currentLine ].trim();
         tokens = new Tokenizer(lines[currentLine]);
         currentLine++;
 
-        // Skip blank lines
-        if (!tokens.hasNext()) {
-            continue;
-        }
-
+        
+	// Skip blank lines and comments
+	if (currentText.isEmpty() || currentText.startsWith("#")) {
+    		continue;
+	}
 
         String firstToken = tokens.next();
 
@@ -94,7 +79,6 @@ public class Parser {
 
 		// gathers the assigned value
 		Expr letValue = expression( );
-		checkEndOfLine( );
 
 		// uses the let statment
                 statements.add( new LetStmt( variableLet, letValue ) );
@@ -115,13 +99,11 @@ public class Parser {
 		}
 
 		// uses the read statment
-                checkEndOfLine( );
                 statements.add( new ReadStmt( variableRead ) );
                break;
 
             case "write":
 		Expr expressionWrite = expression( );
-		checkEndOfLine( );
 
                 statements.add( new WriteStmt( expressionWrite ) );
                 break;
@@ -237,10 +219,7 @@ public class Parser {
       }
       return new DrawStmt( word, arguments );
    }
-
-   /**
-    * Parses a text command. Called after the word text has been taken.
-    * Two operands, then one or more words. Every remaining token is a
+    /* Two operands, then one or more words. Every remaining token is a
     * word, whatever it looks like, and the words are joined by one space.
     * The words run to the end of the line, so no token can be left over.
     */
@@ -291,12 +270,6 @@ public class Parser {
       }
       throw new SyntaxError( lineNumber,
             "'" + token + "' is not a number, a name, or '('" );
-   }
-
-   private void checkEndOfLine( ) {
-      if ( tokens.hasNext( ) ) {
-         throw new SyntaxError( lineNumber, "unexpected '" + tokens.peek( ) + "'" );
-      }
    }
 
    // ---- Step 5: expression ::= operand ( operator operand )* -------------

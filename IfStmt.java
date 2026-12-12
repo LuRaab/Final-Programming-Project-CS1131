@@ -18,14 +18,14 @@ public class IfStmt extends Stmt {
 	/** The statement as Tiny text on one line, without its body: "while r > 0". */
 	@Override
    	public String show( ){
-		return "if " + condition.show( ) + " then";
+		return "if " + condition.show( );
 	}
 
    	/** The subtree as indented text, one node per line, two spaces per level. */
 	@Override
    	public String tree( int depth ){
-		String result = indent( depth ) + "If\n";
-		result += condition.tree( depth + 1 );
+		String result = indent( depth ) + "if\n";
+		result += condition.tree( depth + 1 ) + "    then\n";
 
 		for( Stmt stmt : body ) {
 			result += stmt.tree( depth + 1 );
@@ -43,7 +43,7 @@ public class IfStmt extends Stmt {
 	
 	@Override
 	public String prettyPrint( int depth ) {
-		String result = indent( depth ) + show( ) + "\n";
+		String result = indent( depth ) + "if " + condition.show( ) + " then\n";
 
 		for( Stmt stmt : body ) { 
 			result += stmt.prettyPrint( depth + 1 );
@@ -53,6 +53,14 @@ public class IfStmt extends Stmt {
 
 		return result;
 	}
+	
+	@Override
+	public void number(List<Stmt> order, Stmt enclosing) {
+    		super.number(order, enclosing);
 
+    		for (Stmt stmt : body) {
+        		stmt.number(order, this);
+    		}
+	}
 	
 }
