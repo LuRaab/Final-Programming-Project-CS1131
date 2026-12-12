@@ -38,42 +38,4 @@ public class BinaryExpr extends Expr {
       left.collectVars( out );
       right.collectVars( out );
    }
-
-   @Override
-   public int value( Machine machine ) {
-	   int leftValue = left.value( machine );
-	   int rightValue = right.value( machine );
-
-	switch( operator ) {
-		case "*":
-			return leftValue * rightValue;
-			
-		case "/":
-			if( rightValue == 0 ) {
-				throw new ArithmeticException( "cannot divide by 0" );
-			}
-			return leftValue / rightValue;
-			
-		case "-":
-			return leftValue - rightValue;
-			
-		case "+":
-			return leftValue + rightValue;
-			
-		case "<":
-			return leftValue < rightValue ? 1 : 0;
-
-		case ">":
-			return leftValue > rightValue ? 1 : 0;
-
-		case "==":
-			return leftValue == rightValue ? 1 : 0;
-
-		default:
-			throw new IllegalArgumentException( "Unknown operator: " + operator );
-			
-
-
-	}	
-   }
 }

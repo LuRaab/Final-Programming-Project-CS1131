@@ -28,9 +28,4 @@ public class VarExpr extends Expr {
    public void collectVars( Set<String> out ) {
       out.add( name );
    }
-
-   @Override
-   public int value( Machine machine ) {
-	return machine.get( name );
-   }
 }
