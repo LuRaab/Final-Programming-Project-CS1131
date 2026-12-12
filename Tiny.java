@@ -34,7 +34,18 @@ public class Tiny {
          } catch ( SyntaxError e ) {
             System.out.println( e.getMessage( ) );
          }
-      } else {
+      } else if( args.length == 3 && args[0].equals( "--run")){
+      	 try{
+	   System.out.println("--run here");
+	   Parser.parse(Files.readString( Path.of( args[ 1 ] ) ) ).run(new Machine(new java.util.Scanner(System.in),new Bitmap()));
+
+	 }catch(SyntaxError e ) {
+	   System.out.println("error caught");
+	   System.out.println(e.getMessage());
+	 }
+       }else {
+	  System.out.println("***args[0]: " +args[0]);
+     	  System.out.println("***args len: " + args.length);	  
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
       }
    }

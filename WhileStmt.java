@@ -70,7 +70,10 @@ public class WhileStmt extends Stmt {
 	}
 	@Override
 	public void run(Machine machine){
+		int i = 0;
 		while(condition.value(machine) != 0){
+			System.out.println("Loop: "+i++);
+			System.out.println(condition.value(machine));
 			for(Stmt s : body){
 				s.run(machine);
 			}

@@ -64,7 +64,7 @@ public class TextStmt extends Stmt {
    @Override
    public void run(Machine machine){
 	int[] RGBAS = machine.getStroke();
-   	machine.bitmap().gc().setStroke(javafx.scene.paint.Color.rgb(RGBAS[0],RGBAS[1],RGBAS[2],RGBAS[3]));
+   	machine.bitmap().gc().setStroke(javafx.scene.paint.Color.rgb(RGBAS[0],RGBAS[1],RGBAS[2],RGBAS[3] / 100));
 
 	double xnum = 0;
 	try{xnum = Double.parseDouble(x.show());}

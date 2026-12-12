@@ -34,20 +34,30 @@ public class Tiny {
          } catch ( SyntaxError e ) {
             System.out.println( e.getMessage( ) );
          }
-      } else {
+      } else if( args.length == 2 && args[0].equals( "--run")){
+      	 try{
+	   System.out.println("--run here");
+	   Parser.parse(Files.readString( Path.of( args[ 1 ] ) ) ).run(new Machine(new java.util.Scanner(System.in),new Bitmap()));
+
+	 }catch(SyntaxError e ) {
+	   System.out.println("error caught");
+	   System.out.println(e.getMessage());
+	 }
+       }else {
+	  System.out.println("***args[0]: " +args[0]);
+     	  System.out.println("***args len: " + args.length);	  
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
       }
    }
 
    /** Milestone 2 of the project. It is here so that DefUseTest compiles. */
    public static String defUseTable( List<Stmt> statements ) {
-       public static String defUseTable( List<Stmt> statements ) {
 	  String table = String.format( "%-4s%-26s%-8s%s\n", "#", "statement", "def", "use" );
 	 for ( Stmt statement : statements ) {
 	 String def = statement.def( ) == null ? "-" : statement.def( );
 	 String use = statement.use( ).isEmpty( ) ? "-" : String.join( ", ", statement.use( ) );
 	 table += String.format( "%-4d%-26s%-8s%s\n", statement.getNumber( ), statement.show( ), def, use );
-							            }
+	 }
 	 return table;
    }
 }

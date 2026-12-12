@@ -43,7 +43,7 @@ public class BinaryExpr extends Expr {
    public int value( Machine machine ) {
 	   int leftValue = left.value( machine );
 	   int rightValue = right.value( machine );
-
+	   System.out.println(leftValue + "*********");
 	switch( operator ) {
 		case "*":
 			return leftValue * rightValue;
