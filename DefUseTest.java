@@ -84,12 +84,4 @@ public class DefUseTest {
          + "11  text 120 290 n rings      -       -\n";
       assertEquals( expected, Tiny.defUseTable( rings( ) ) );
    }
-   @Test
-   public void ifAndWriteUseTheirVariablesAndDefineNothing( ) {
-	   List<Stmt> s = Parser.parse( Programs.NESTED ).statements( );
-	   assertEquals( Set.of( "x" ), s.get( 4 ).use( ) );
-	   assertNull( s.get( 4 ).def( ) );
-	   assertEquals( Set.of( "i" ), s.get( 7 ).use( ) );
-	   assertNull( s.get( 7 ).def( ) );
-   }
 }

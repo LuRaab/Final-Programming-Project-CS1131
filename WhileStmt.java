@@ -14,20 +14,14 @@ public class WhileStmt extends Stmt {
 		this.body = body;
 		
 	}
-	@Override
-	public Set<String>use(){
-		Set<String> variables = new LinkedHashSet<>();
-		condition.collectVars(variables);
-		return variables;
-	}
 
-
+	/** The statement as Tiny text on one line, without its body: "while r > 0". */
 	@Override
    	public String show( ){
 		return "while " + condition.show( );
 	}
 
-   
+   	/** The subtree as indented text, one node per line, two spaces per level. */
 	@Override
    	public String tree( int depth ){
 		String result = indent( depth ) + "while\n";

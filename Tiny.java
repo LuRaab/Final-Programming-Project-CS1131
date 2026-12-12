@@ -41,12 +41,6 @@ public class Tiny {
 
    /** Milestone 2 of the project. It is here so that DefUseTest compiles. */
    public static String defUseTable( List<Stmt> statements ) {
-	  String table = String.format( "%-4s%-26s%-8s%s\n", "#", "statement", "def", "use" );
-	 for ( Stmt statement : statements ) {
-	 String def = statement.def( ) == null ? "-" : statement.def( );
-	 String use = statement.use( ).isEmpty( ) ? "-" : String.join( ", ", statement.use( ) );
-	 table += String.format( "%-4d%-26s%-8s%s\n", statement.getNumber( ), statement.show( ), def, use );
-	 }
-	 return table;
+      return "";
    }
 }
