@@ -33,6 +33,12 @@ public class IfStmt extends Stmt {
 
 		return result;
 	}
+	@Override
+	public Set<String> use(){
+	Set<String> variables = new LinkedHashSet<>();
+	condition.collectVars( variables );
+	return variables;
+}
 
    
    	/** The variable this statement defines, or null if it defines none. */
