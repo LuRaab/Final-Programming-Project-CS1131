@@ -92,4 +92,18 @@ public class DefUseTest {
 	   assertEquals( Set.of( "i" ), s.get( 7 ).use( ) );
 	   assertNull( s.get( 7 ).def( ) );
    }
+
+   // ---- added by the team (Spencer Brandon) ---------------------------------
+   @Test
+   public void aDrawingCommandUsesTheVariablesOfItsArgumentsInOrderOfAppearance( ) {
+      String source = "let a = 1\nlet b = 2\nsize 100 100\n"
+                    + "line 0 0 ( b + a ) a\ntext a ( b * 2 ) a b c\n";
+      List<Stmt> s = Parser.parse( source ).statements( );
+      assertEquals( 5, s.size( ) );
+      assertNull( s.get( 3 ).def( ) );
+      assertEquals( List.of( "b", "a" ), List.copyOf( s.get( 3 ).use( ) ) );    // b appears first
+      assertNull( s.get( 4 ).def( ) );
+      assertEquals( List.of( "a", "b" ), List.copyOf( s.get( 4 ).use( ) ) );    // c is only a word
+      assertEquals( "4   line 0 0 ( b + a ) a      -       b, a\n", Tiny.defUseTable( s ).split( "(?<=\n)" )[ 4 ] );
+   }
 }

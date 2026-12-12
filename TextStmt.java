@@ -60,4 +60,17 @@ public class TextStmt extends Stmt {
       y.collectVars( variables );
       return variables;
    }
+
+   /**
+    * Finds the values of x and y, builds the Midterm Text shape with the
+    * machine's two colors, and lets it write its words on the bitmap.
+    */
+   @Override
+   public void run( Machine machine ) {
+      int xValue = x.value( machine );
+      int yValue = y.value( machine );
+      Shape shape = new Text( xValue, yValue, words,
+                              DrawStmt.rgba( machine.getFill( ) ), DrawStmt.rgba( machine.getStroke( ) ) );
+      shape.draw( machine.bitmap( ).gc( ) );
+   }
 }

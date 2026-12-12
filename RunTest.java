@@ -224,4 +224,45 @@ public class RunTest {
          assertWhite( image, 185, 100 );                 // no bar at x = 190
       }
    }
+
+   // ---- added by the team (Spencer Brandon) ---------------------------------
+   /** spiral.tiny, the third sample program of the handout. */
+   private static final String SPIRAL = String.join( "\n",
+      "size 400 400", "stroke 0 0 160 100",
+      "let x = 200", "let y = 200", "let dx = 1", "let dy = 0", "let step = 4", "let count = 0",
+      "while count < 96 do",
+      "  let nx = x + ( dx * step )", "  let ny = y + ( dy * step )",
+      "  line x y nx ny",
+      "  let x = nx", "  let y = ny",
+      "  let turn = dx", "  let dx = 0 - dy", "  let dy = turn",
+      "  let step = step + 4", "  let count = count + 1",
+      "end", "" );
+
+   /** True if the pixel is clearly darker and bluer than the white canvas. */
+   private static boolean isInk( WritableImage image, int x, int y ) {
+      int argb = image.getPixelReader( ).getArgb( x, y );
+      return ( ( argb >> 16 ) & 255 ) <= 140 && ( argb & 255 ) >= 100;
+   }
+
+   @Test
+   public void theHandoutsSpiralProgramDrawsItsOuterArmsAndLeavesTheGapsWhite( ) {
+      WritableImage image = picture( SPIRAL, "" );
+      assertEquals( 400, (int) image.getWidth( ) );
+      assertEquals( 400, (int) image.getHeight( ) );
+      assertTrue( isInk( image, 200, 16 ), "the top arm runs along y = 16" );
+      assertTrue( isInk( image, 200, 392 ), "the bottom arm runs along y = 392" );
+      assertTrue( isInk( image, 388, 200 ), "the right arm runs along x = 388" );
+      assertWhite( image, 200, 12 );                 // above the top arm
+      assertWhite( image, 200, 20 );                 // between the top arm and the next one in
+      assertWhite( image, 396, 396 );                // outside the spiral
+   }
+
+   @Test
+   public void whatWasWrittenBeforeARuntimeErrorIsKept( ) {
+      Machine machine = new Machine( new Scanner( "" ), new Bitmap( ) );
+      Program program = Parser.parse( "let a = 3\nwrite a\nwrite a * 2\nwrite a / ( a - 3 )\nwrite 99\n" );
+      RunError e = assertThrows( RunError.class, ( ) -> program.run( machine ) );
+      assertTrue( e.getMessage( ).startsWith( "runtime error: " ), e.getMessage( ) );
+      assertEquals( "3\n6\n", machine.output( ) );   // --run prints this, then the error
+   }
 }

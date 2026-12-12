@@ -1,0 +1,6 @@
+--module-path
+lib
+--add-modules
+javafx.controls,javafx.swing
+--enable-native-access=javafx.graphics
+--sun-misc-unsafe-memory-access=allow

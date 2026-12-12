@@ -50,7 +50,7 @@ public class BinaryExpr extends Expr {
 			
 		case "/":
 			if( rightValue == 0 ) {
-				throw new ArithmeticException( "cannot divide by 0" );
+				throw new RunError( "division by zero" );
 			}
 			return leftValue / rightValue;
 			
