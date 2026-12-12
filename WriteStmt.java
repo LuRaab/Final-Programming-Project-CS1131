@@ -33,4 +33,14 @@ public class WriteStmt extends Stmt {
    public String tree( int depth ) {
       return indent( depth ) + "write\n" + expression.tree( depth + 1 );
    }
+   @Override
+   public void run(Machine machine){
+      try{
+      machine.write(Integer.parseInt(expression.show()));
+      }
+      catch(Exception e){
+        try{machine.write(machine.get(expression.show()));}
+ 	  catch(Exception r){machine.write(expression.value(machine)); }
+      } 
+   }
 }

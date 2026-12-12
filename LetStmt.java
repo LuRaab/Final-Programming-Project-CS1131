@@ -49,6 +49,17 @@ public String tree(int depth)
 		return result;
 	
 }
+@Override
+public void run(Machine machine)
+{
+	int x = 0;
+	try{x = Integer.parseInt(expression.show());}
+	catch(Exception e){
+	 try{x = machine.get(expression.show());}
+	 catch(Exception r){x = expression.value(machine);}
+	}
+	machine.set(variable,x);	
+}
 
 
 }

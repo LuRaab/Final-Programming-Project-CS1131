@@ -68,5 +68,13 @@ public class WhileStmt extends Stmt {
         		stmt.number(order, this);
     		}
 	}
+	@Override
+	public void run(Machine machine){
+		while(condition.value(machine) != 0){
+			for(Stmt s : body){
+				s.run(machine);
+			}
+		}	
+	}
 
 }

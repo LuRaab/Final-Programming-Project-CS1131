@@ -60,4 +60,24 @@ public class TextStmt extends Stmt {
       y.collectVars( variables );
       return variables;
    }
+   
+   @Override
+   public void run(Machine machine){
+	int[] RGBAS = machine.getStroke();
+   	machine.bitmap().gc().setStroke(javafx.scene.paint.Color.rgb(RGBAS[0],RGBAS[1],RGBAS[2],RGBAS[3]));
+
+	double xnum = 0;
+	try{xnum = Double.parseDouble(x.show());}
+	catch(Exception e){
+	xnum = machine.get(x.show());}
+	double ynum = 0;
+	try{ynum = Double.parseDouble(y.show());}
+	catch(Exception e){
+	ynum = machine.get(y.show());}
+
+	machine.bitmap().gc().strokeText(words,xnum,ynum);
+
+
+	
+   }
 }

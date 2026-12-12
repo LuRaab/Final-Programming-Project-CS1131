@@ -139,11 +139,24 @@ public class Parser {
 
             // ---- Part C: the drawing commands ----
             case "size":
+		statements.add(parseDraw(firstToken));
+		System.out.println("SIZE CASE**");
+		break;
             case "fill":
+		statements.add(parseDraw(firstToken));
+		break;
             case "stroke":
+		statements.add(parseDraw(firstToken));
+		break;
             case "line":
+		statements.add(parseDraw(firstToken));
+		break;
             case "circle":
+		statements.add(parseDraw(firstToken));
+		break;
             case "rectangle":
+		statements.add(parseDraw(firstToken));
+		break;
             case "polygon":
                 statements.add( parseDraw( firstToken ) );
                 break;

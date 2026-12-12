@@ -43,9 +43,22 @@ return "let " + variable + " = " + expression.show();
 public String tree(int depth)
 
 {
-return indent(depth) + "let " + variable + "\n"+expression.tree(depth + 1)
+		String result = indent( depth ) + "let " + variable + " =\n";
+		result += expression.tree( depth + 1 );
 
-
+		return result;
+	
+}
+@Override
+public void run(Machine machine)
+{
+	int x = 0;
+	try{x = Integer.parseInt(expression.show());}
+	catch(Exception e){
+	 try{x = machine.get(expression.show());}
+	 catch{x = expression.value(machine);}
+	}
+	machine.set(variable,x);	
 }
 
 

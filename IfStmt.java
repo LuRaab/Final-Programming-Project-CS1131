@@ -69,4 +69,17 @@ public class IfStmt extends Stmt {
     		}
 	}
 	
+	@Override
+	public void run(Machine machine){
+	if(condition.value(machine) != 0){
+	  for (Stmt s : body){
+	    s.run(machine);
+	  }
+	}
+
+
+
+	
+	}
+	
 }
